@@ -1,0 +1,31 @@
+A collection of interesting questions/discussions that aid in my understanding of SHAP as a whole (in terms of the theory, and the library itself).
+May or may not be covered in the official SHAP documentation
+
+1. Why SHAP values for TreeExplainer lie outside of `[-1, 1]` in classification?
+  - Ref: https://github.com/slundberg/shap/issues/350
+  - For binary classification, the predicted probability is `logit( local_contributions_sum + expected_value )` 
+  - TreeSHAP explains the output of the trees. In XGBoost, the raw model output is in the log-odds space, not probability space, hence so are the SHAP values. The raw model output (values in the leaves) is only converted to probability later on using `logit(raw_value)`. In code, this is `scipy.special.expit(raw_value)`.
+1. What is the expected value?
+  - Ref: https://github.com/slundberg/shap/issues/352
+  - The conceptual understanding is: "the value that would be predicted if we did not know any features [for] the current output" - which is just the mean prediction, or mean(yhat) = sum(yhat_i)/N for all rows x_i.
+  - In practice, which "space" (log-odds,probability,etc.) the value is in depends on the `model_output` of the explainer.
+  - For multi-class outputs, the expected values will be a list/array, one for each class. Then the shap_values will also be an list of arrays correspondingly.
+
+
+1. How to explain in probability space? SHAP values are defined w.r.t. the margin, not probabilities by default.
+  - Ref: https://github.com/slundberg/shap/issues/29#issuecomment-371877433
+  - Some kind of approximation is required because of the non-linearity of the logit function. (now implemented with `model_output="probability"`)
+  - Scott: model_output=probability actually rescales the SHAP values to be in the probability space directly. This is a bit of an approximation since it uses the Deep SHAP rescaling approach on the link function after using the exact Tree SHAP algorithm on the margin output of the trees. The reason it only works with "interventional" feature perturbation is that we have to rescale individually per background reference sample, and the "tree_path_dependent" perturbation method can't as easily decompose into a computation on individual background samples.
+  - Scott: Note that for visualization you can also just change the axis using the link option for the `force_plot`. Changing the axis really makes the most sense in my opinion since adding and subtracting probabilities is typically not a great idea.
+
+1. Difference between interpreting in probability v.s. in log-odds
+  - Ref: https://github.com/slundberg/shap/issues/29#issuecomment-388001229
+  - Ref: https://github.com/slundberg/shap/issues/963#issuecomment-569832960
+
+
+1. XGBoost base value (last column of the shap values) is not the average of the raw output of XGboost over the background dataset (usually, this is the training set).
+  - https://github.com/slundberg/shap/issues/29#issuecomment-388121951
+
+
+* XGBClassifier, binary classification, model_output="raw"
+  - returns the base_value and shap values relative to the class=1. To get explanations & plots for class=0, you can use `-shap_values` and `1-base_value`.
