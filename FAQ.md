@@ -22,9 +22,15 @@ May or may not be covered in the official SHAP documentation
   - Ref: https://github.com/slundberg/shap/issues/29#issuecomment-388001229
   - Ref: https://github.com/slundberg/shap/issues/963#issuecomment-569832960
 
+1. True to data vs True to model
+  - https://github.com/slundberg/shap/issues/288
+  - https://github.com/slundberg/shap/issues/1120
+  
+
 
 1. XGBoost base value (last column of the shap values) is not the average of the raw output of XGboost over the background dataset (usually, this is the training set).
   - https://github.com/slundberg/shap/issues/29#issuecomment-388121951
+
 
 
 * XGBClassifier, binary classification, model_output="raw"
