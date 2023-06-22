@@ -12,11 +12,14 @@ May or may not be covered in the official SHAP documentation
   - For multi-class outputs, the expected values will be a list/array, one for each class. Then the shap_values will also be an list of arrays correspondingly.
 
 
-1. How to explain in probability space? SHAP values are defined w.r.t. the margin, not probabilities by default.
+1. How to explain in probability space? SHAP values are defined w.r.t. the margin for xgboost, not probabilities by default.
   - Ref: https://github.com/slundberg/shap/issues/29#issuecomment-371877433
   - Some kind of approximation is required because of the non-linearity of the logit function. (now implemented with `model_output="probability"`)
   - Scott: model_output=probability actually rescales the SHAP values to be in the probability space directly. This is a bit of an approximation since it uses the Deep SHAP rescaling approach on the link function after using the exact Tree SHAP algorithm on the margin output of the trees. The reason it only works with "interventional" feature perturbation is that we have to rescale individually per background reference sample, and the "tree_path_dependent" perturbation method can't as easily decompose into a computation on individual background samples.
   - Scott: Note that for visualization you can also just change the axis using the link option for the `force_plot`. Changing the axis really makes the most sense in my opinion since adding and subtracting probabilities is typically not a great idea.
+  - Ref: https://github.com/slundberg/shap/issues/168
+  - For sklearn random forests shap values (+expected value) do sum to the probability because that is what the trees
+output. But for XGBoost they sum to the margin output of the model
 
 1. Difference between interpreting in probability v.s. in log-odds
   - Ref: https://github.com/slundberg/shap/issues/29#issuecomment-388001229
