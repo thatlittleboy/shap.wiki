@@ -44,3 +44,5 @@ TODO readings:
 * https://summer-hu-92978.medium.com/complete-shap-tutorial-for-model-explanation-part-3-kernelshap-4859186dc8be
 * https://data4thought.com/kernel_shap.html
 * https://christophm.github.io/interpretable-ml-book/shap.html
+* Explainable AI for trees: https://arxiv.org/pdf/1905.04610.pdf
+* Consistent feature attribution TreeSHAP: https://arxiv.org/pdf/1802.03888.pdf
