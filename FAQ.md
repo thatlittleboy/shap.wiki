@@ -38,3 +38,8 @@ output. But for XGBoost they sum to the margin output of the model
 
 * XGBClassifier, binary classification, model_output="raw"
   - returns the base_value and shap values relative to the class=1. To get explanations & plots for class=0, you can use `-shap_values` and `1-base_value`.
+
+
+TODO readings:
+* https://summer-hu-92978.medium.com/complete-shap-tutorial-for-model-explanation-part-3-kernelshap-4859186dc8be
+* https://data4thought.com/kernel_shap.html
