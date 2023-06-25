@@ -43,3 +43,4 @@ output. But for XGBoost they sum to the margin output of the model
 TODO readings:
 * https://summer-hu-92978.medium.com/complete-shap-tutorial-for-model-explanation-part-3-kernelshap-4859186dc8be
 * https://data4thought.com/kernel_shap.html
+* https://christophm.github.io/interpretable-ml-book/shap.html
