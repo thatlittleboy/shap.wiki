@@ -47,3 +47,4 @@ TODO readings:
 * https://christophm.github.io/interpretable-ml-book/shap.html
 * Explainable AI for trees: https://arxiv.org/pdf/1905.04610.pdf
 * Consistent feature attribution TreeSHAP: https://arxiv.org/pdf/1802.03888.pdf
+* https://hughchen.github.io/its_blog/index.html
